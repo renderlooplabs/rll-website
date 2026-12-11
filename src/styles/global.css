@@ -323,3 +323,25 @@ hr {
     text-decoration: none;
   }
 }
+
+/* Tables in Markdown pages, such as the list of suppliers in a privacy notice. */
+.prose table {
+  width: 100%;
+  margin: 1.5rem 0 2rem;
+  border-collapse: collapse;
+  border: 1px solid var(--line-strong);
+  font-size: 0.95em;
+}
+
+.prose th,
+.prose td {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--surface);
+  font-weight: 600;
+}

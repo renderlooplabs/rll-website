@@ -27,6 +27,7 @@ const title = fillTokens(doc.data.title);
   description={fillTokens(doc.data.description)}
   section={{ label: PRODUCT.name, href: productPath() }}
   draft={doc.data.draft}
+  noindex={!PRODUCT.listed}
   updated={doc.data.updated}
 >
   <Fragment set:html={html} />

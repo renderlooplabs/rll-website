@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { EMAIL, PRODUCT, productPath } from '../config/site';
+import { EMAIL, PRODUCT, productPath, productIsListed } from '../config/site';
 ---
 
 <Base>
@@ -13,7 +13,7 @@ import { EMAIL, PRODUCT, productPath } from '../config/site';
   </section>
 
   {
-    PRODUCT.enabled && (
+    productIsListed && (
       <section class="container section" aria-labelledby="building">
         <h2 class="eyebrow" id="building">What we're building</h2>
         <div class="card">
@@ -22,8 +22,8 @@ import { EMAIL, PRODUCT, productPath } from '../config/site';
             <span class="badge">{PRODUCT.status}</span>
           </div>
           <p>
-            An app for people living with inflammatory bowel disease (IBD) to keep a simple
-            record of symptoms and food, and look back over them in one place.
+            A money planner for couples with a joint account: one calm plan for shared bills and
+            what each of you pays in, on both your phones.
           </p>
           <a class="arrow-link" href={productPath()}>About {PRODUCT.name}</a>
         </div>

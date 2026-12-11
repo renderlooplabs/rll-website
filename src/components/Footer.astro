@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { COMPANY, EMAIL, PRODUCT, productPath } from '../config/site';
+import { COMPANY, EMAIL, PRODUCT, productPath, productIsListed } from '../config/site';
 
 const year = new Date().getFullYear();
 ---
@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href="/privacy/">Privacy</a></li>
         {
-          PRODUCT.enabled && (
+          productIsListed && (
             <>
               <li><a href={productPath('support')}>{PRODUCT.name} support</a></li>
               <li><a href={productPath('privacy')}>{PRODUCT.name} privacy</a></li>

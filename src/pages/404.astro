@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { PRODUCT, productPath } from '../config/site';
+import { PRODUCT, productPath, productIsListed } from '../config/site';
 ---
 
 <Base title="Page not found" noindex canonical={false}>
@@ -11,7 +11,7 @@ import { PRODUCT, productPath } from '../config/site';
     <ul class="links" role="list">
       <li><a class="arrow-link" href="/">Home</a></li>
       {
-        PRODUCT.enabled && (
+        productIsListed && (
           <>
             <li><a class="arrow-link" href={productPath()}>{PRODUCT.name}</a></li>
             <li><a class="arrow-link" href={productPath('support')}>Support</a></li>

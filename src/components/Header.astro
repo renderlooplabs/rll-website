@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { EMAIL, PRODUCT, productPath } from '../config/site';
+import { EMAIL, PRODUCT, productPath, productIsListed } from '../config/site';
 
 const current = Astro.url.pathname;
 const inProduct = current.startsWith(productPath());
@@ -14,7 +14,7 @@ const inProduct = current.startsWith(productPath());
     <nav aria-label="Main">
       <ul>
         {
-          PRODUCT.enabled && (
+          productIsListed && (
             <li>
               <a href={productPath()} aria-current={inProduct ? 'true' : undefined}>
                 {PRODUCT.name}

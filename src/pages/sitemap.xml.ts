@@ -1,16 +1,16 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { PRODUCT, SITE, productPath } from '../config/site';
+import { PRODUCT, SITE, productPath, productIsListed } from '../config/site';
 
 // Lists every public page. Draft pages are left out until they are final.
 export const GET: APIRoute = async () => {
-  const docs = PRODUCT.enabled
+  const docs = productIsListed
     ? await getCollection('product', (doc) => !doc.data.draft)
     : [];
   const paths = [
     '/',
     '/privacy/',
-    ...(PRODUCT.enabled ? [productPath()] : []),
+    ...(productIsListed ? [productPath()] : []),
     ...docs.map((doc) => productPath(doc.id)),
   ];
 

@@ -22,22 +22,28 @@ export const EMAIL = {
   support: 'support@renderlooplabs.com',
 } as const;
 
-// The app's name and URL slug. "DIGEST" is a working title: change `name` here
+// The app's name and URL slug. "Pot" is a working title: change `name` here
 // and every page, title and Markdown file updates on the next build.
-// Changing `slug` changes the URLs (/digest/...), so settle it before the
-// privacy and support URLs are submitted to the app stores.
+// Changing `slug` changes the URLs (/couples-money-planner/...), so it is a neutral
+// name that can stay even if the app is renamed. The privacy, terms and delete-account
+// URLs are entered into App Store Connect and Google Play, so do not change it later.
 //
-// `enabled` is the feature flag for everything about the app. When false, the
-// app's pages (/digest/, support, privacy, terms) are not built at all, and
-// every link to them is removed: header nav, home page section, footer,
-// sitemap and 404 page. The site is then a company-only landing page.
+// `enabled` builds the app's pages (landing page, support, privacy, terms, delete account).
+// `listed` decides whether the company site links to them. While `listed` is false the pages
+// exist at their web addresses (so the app stores and the app can link to them) but nothing
+// on the company site points to them, they are left out of the sitemap and search engines
+// are told to ignore them. Set `listed` to true when the app is announced.
 export const PRODUCT = {
-  enabled: false,
-  name: 'DIGEST',
-  slug: 'digest',
-  status: 'Coming soon',
+  enabled: true,
+  listed: false,
+  name: 'Pot',
+  slug: 'couples-money-planner',
+  status: 'Invite-only beta',
   supportResponse: 'within 3 working days',
 } as const;
+
+// True only when the app's pages are built AND listed, so the company site never links to a page that does not exist.
+export const productIsListed = PRODUCT.enabled && PRODUCT.listed;
 
 export const productPath = (page = '') =>
   `/${PRODUCT.slug}/${page ? `${page}/` : ''}`;

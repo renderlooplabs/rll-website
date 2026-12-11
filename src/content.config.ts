@@ -19,7 +19,7 @@ const pages = defineCollection({
 });
 
 // App pages written in Markdown: support, privacy and terms.
-// The file name becomes the URL, e.g. privacy.md -> /digest/privacy/
+// The file name becomes the URL, e.g. privacy.md -> /couples-money-planner/privacy/
 // Only published when PRODUCT.enabled is true in src/config/site.ts.
 const product = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/product' }),
