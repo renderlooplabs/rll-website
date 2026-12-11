@@ -42,6 +42,9 @@ export const PRODUCT = {
   supportResponse: 'within 3 working days',
 } as const;
 
+// True only when the app's pages are built AND listed, so the company site never links to a page that does not exist.
+export const productIsListed = PRODUCT.enabled && PRODUCT.listed;
+
 export const productPath = (page = '') =>
   `/${PRODUCT.slug}/${page ? `${page}/` : ''}`;
 

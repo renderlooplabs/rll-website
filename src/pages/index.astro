@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { EMAIL, PRODUCT, productPath } from '../config/site';
+import { EMAIL, PRODUCT, productPath, productIsListed } from '../config/site';
 ---
 
 <Base>
@@ -13,7 +13,7 @@ import { EMAIL, PRODUCT, productPath } from '../config/site';
   </section>
 
   {
-    PRODUCT.listed && (
+    productIsListed && (
       <section class="container section" aria-labelledby="building">
         <h2 class="eyebrow" id="building">What we're building</h2>
         <div class="card">
