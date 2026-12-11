@@ -56,6 +56,18 @@ The workflow also runs at 06:00 UTC on 1 January each year, so the copyright yea
 
 `public/CNAME` tells GitHub Pages the site's domain is `renderlooplabs.com`.
 
+The repo must stay **public**. The renderlooplabs organisation is on GitHub's free plan, where Pages only works for public repos. Making the repo private switches Pages off, takes the site down and makes the deploy job fail with `Failed to create deployment (status: 404)`. That happened on 11 December 2026.
+
+## Monitoring
+
+The site is watched by [UptimeRobot](https://uptimerobot.com) (free plan), set up on ben@renderlooplabs.com. The login is in 1Password.
+
+- **Monitor:** HTTP(s) with a keyword check on `https://renderlooplabs.com`, looking for "Render Loop Labs". The keyword check matters: when Pages is switched off, the domain still answers with GitHub's "Site not found" page, and a plain check would count that as up.
+- **Interval:** every 5 minutes.
+- **Alerts:** email to ben@renderlooplabs.com, plus push alerts in the UptimeRobot phone app.
+
+GitHub also emails when a deploy fails, as long as Actions notifications are turned on in [GitHub notification settings](https://github.com/settings/notifications).
+
 ## Showing or hiding the app (feature flag)
 
 Everything about the app is behind one switch in `src/config/site.ts`:
