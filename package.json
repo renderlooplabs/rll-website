@@ -12,12 +12,12 @@
     "brand": "node scripts/sync-brand.mjs"
   },
   "engines": {
-    "node": ">=22.22.0"
+    "node": ">=22.23.4"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.4.5",
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@fontsource-variable/dm-sans": "^5.3.0",
-    "astro": "^7.4.1"
+    "astro": "^7.5.0"
   },
   "devDependencies": {
     "sharp": "^0.35.5"
