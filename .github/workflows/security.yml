@@ -1,0 +1,54 @@
+name: Security checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Every Monday at 07:00 UTC, so new advisories are caught even when nothing is being merged.
+    - cron: "0 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  package-audit:
+    name: Package audit (high and critical fail)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm audit --audit-level=high
+
+  code-scan:
+    name: Code scan (Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # setuptools is pinned because newer versions removed a module that Semgrep still needs.
+      - run: pip install semgrep==1.100.0 "setuptools<81"
+      # Only the most serious findings (ERROR) fail the run. Metrics are off so nothing is sent to Semgrep.
+      - run: >
+          semgrep scan
+          --config p/default
+          --config p/typescript
+          --severity ERROR
+          --error
+          --metrics off
+
+  secret-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Scan the whole git history for passwords and keys
+        run: >
+          docker run --rm -v "$PWD:/repository" ghcr.io/gitleaks/gitleaks:v8.24.3
+          detect --source /repository --redact --verbose

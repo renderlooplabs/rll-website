@@ -4,6 +4,7 @@
 //  - no requests to third-party hosts (scripts, styles, fonts, images)
 //  - every internal link points at a page that exists
 //  - no unreplaced {{TOKENS}}
+//  - every page carries the content security policy and no scripts
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -108,6 +109,15 @@ for (const file of html) {
   const text = source.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '');
 
   if (/\u2014|&mdash;|&#8212;/.test(text)) problems.push(`Em dash in ${rel(file)}`);
+  // Ignore HTML comments, so a commented-out tag neither counts as a policy nor as a script.
+  const live = source.replace(/<!--[\s\S]*?-->/g, '');
+  const head = live.match(/<head[\s>][\s\S]*?<\/head>/i)?.[0] ?? '';
+  const csp = [...head.matchAll(/<meta\b[^>]*>/gi)]
+    .map(([tag]) => tag)
+    .find((tag) => /http-equiv\s*=\s*["']content-security-policy["']/i.test(tag));
+  const policy = csp?.match(/content\s*=\s*"([^"]*)"/i)?.[1] ?? '';
+  if (!/default-src\s+'none'/.test(policy)) problems.push(`Missing or weak content security policy in ${rel(file)}`);
+  if (/<script[\s/>]/i.test(live)) problems.push(`Script tag in ${rel(file)} (the policy blocks scripts)`);
   if (/\{\{[A-Z_]+\}\}/.test(source)) problems.push(`Unreplaced token in ${rel(file)}`);
 
   const base = new URL(pagePath(file), SITE_ORIGIN);

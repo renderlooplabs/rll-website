@@ -35,6 +35,11 @@ const ogImageUrl = new URL(ogImage, SITE.url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- GitHub Pages cannot send security headers, so the policy is set here. No scripts are allowed. Inline styles are (Astro scoped styles). If a page needs something new, add it here on purpose. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'"
+    />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {hasCanonical && <link rel="canonical" href={canonical} />}
