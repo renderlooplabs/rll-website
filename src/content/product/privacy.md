@@ -43,6 +43,7 @@ We only share information with the companies that help us run the app. They act 
 | Supabase | Stores your account, household and plan in our database | London, UK |
 | Resend | Sends the sign-in code emails (sees your email address and the message) | United States |
 | Expo (Expo Application Services) | Builds the app we publish. It does not receive your plan or your email | United States |
+| Google Workspace | Handles emails you send to our support address | Google's data centres, including outside the UK |
 | Apple (TestFlight, App Store) and Google (Google Play) | Deliver the app to your phone. They have their own relationship with you and their own privacy notices | Worldwide |
 
 Where information goes outside the UK (for example to Resend in the United States), it is protected by the safeguards in the supplier's data processing terms, such as the UK data transfer arrangements. We may also share information if the law requires it.
@@ -57,7 +58,7 @@ Everyone in your household sees the same plan, the same household member list an
 
 - Your account, household and plan are kept while your account is open.
 - When you delete your account, your sign-in details and agreement records are deleted straight away. If you were the only person in the household, the household and its plan are deleted too. If someone else is still in the household, the plan stays with them, and your name is replaced by a note that someone left.
-- Sign-in invitations stay until the person accepts them or the person who sent them cancels them.
+- Invitations to join a household expire after 90 days, or sooner if the person who sent one cancels it. When one expires, the invited email address is deleted.
 - Our supplier keeps short-lived database backups. Deleted information can remain in those backups until they are overwritten, which happens on a rolling basis within a few weeks. We do not use backups to bring deleted accounts back.
 - Emails you send us are kept only as long as we need to answer them and keep sensible business records.
 
