@@ -4,6 +4,7 @@
 //  - no requests to third-party hosts (scripts, styles, fonts, images)
 //  - every internal link points at a page that exists
 //  - no unreplaced {{TOKENS}}
+//  - every page carries the content security policy and no scripts
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -108,6 +109,8 @@ for (const file of html) {
   const text = source.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '');
 
   if (/\u2014|&mdash;|&#8212;/.test(text)) problems.push(`Em dash in ${rel(file)}`);
+  if (!source.includes('http-equiv="Content-Security-Policy"')) problems.push(`Missing content security policy in ${rel(file)}`);
+  if (/<script[\s>]/.test(source)) problems.push(`Script tag in ${rel(file)} (the policy blocks scripts)`);
   if (/\{\{[A-Z_]+\}\}/.test(source)) problems.push(`Unreplaced token in ${rel(file)}`);
 
   const base = new URL(pagePath(file), SITE_ORIGIN);

@@ -1,10 +1,21 @@
+# Dependabot opens pull requests when a package or GitHub Action has a newer version.
+# Security fixes always get their own pull request, whatever the settings below.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch-updates:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+      day: monday
+    groups:
+      action-updates:
+        patterns: ["*"]
