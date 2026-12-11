@@ -8,31 +8,31 @@ export function getStaticPaths() {
   return [{ params: { product: PRODUCT.slug } }];
 }
 
-const description = `${PRODUCT.name} is a simple app for people living with IBD to keep a record of symptoms and food. Coming soon from Render Loop Labs.`;
+const updatesLink = `mailto:${EMAIL.hello}?subject=${encodeURIComponent(`${PRODUCT.name} beta`)}`;
+
+const description = `${PRODUCT.name} is a money planner for couples with a joint account. Invite-only beta from Render Loop Labs.`;
 
 const features = [
   {
-    title: 'Note how you feel',
-    body: 'Record symptoms in a few taps, such as pain, urgency, bowel movements, tiredness and how your day is going overall.',
+    title: 'See what is due, and when',
+    body: 'Your shared bills, cards and savings in one calm plan, laid out by pay cycle.',
   },
   {
-    title: 'Keep a food log',
-    body: 'Add meals, snacks and drinks as you go, with as much or as little detail as you like.',
+    title: 'Know what each of you pays in',
+    body: 'Work out a fair split of the joint account, including when your pay days or incomes differ.',
   },
   {
-    title: 'See it side by side',
-    body: 'Look back over days and weeks on a single timeline, with symptoms and food shown together.',
+    title: 'One plan on both phones',
+    body: 'You each sign in on your own phone and see the same plan, kept up to date for both of you.',
   },
   {
-    title: 'Bring it to appointments',
-    body: 'Create a clear summary of your entries to share with your care team, if and when you choose.',
+    title: 'Your data stays yours',
+    body: 'Export a full copy whenever you like, leave a household, or delete your account from inside the app.',
   },
 ];
-
-const updatesLink = `mailto:${EMAIL.hello}?subject=${encodeURIComponent(`${PRODUCT.name} launch updates`)}`;
 ---
 
-<Base title={PRODUCT.name} description={description} ogImageAlt={`${PRODUCT.name} by Render Loop Labs`}>
+<Base title={PRODUCT.name} description={description} ogImageAlt={`${PRODUCT.name} by Render Loop Labs`} noindex={!PRODUCT.listed}>
   <section class="container section hero">
     <p class="eyebrow">A Render Loop Labs app</p>
     <div class="title-row">
@@ -40,16 +40,16 @@ const updatesLink = `mailto:${EMAIL.hello}?subject=${encodeURIComponent(`${PRODU
       <span class="badge">{PRODUCT.status}</span>
     </div>
     <p class="lead">
-      A calm, simple way to keep track of symptoms and food when you live with inflammatory bowel
-      disease, including Crohn's disease and ulcerative colitis.
+      A calm, simple way for couples to plan shared money together: the bills that come out of your
+      joint account, and what each of you pays in.
     </p>
   </section>
 
   <section class="container section" aria-labelledby="what">
     <h2 id="what">What it's for</h2>
     <p class="intro muted">
-      Living with IBD often means remembering a lot: how you felt, what you ate and when things
-      changed. {PRODUCT.name} gives you one tidy place to write it down and look back on it.
+      Sharing a joint account means keeping track of who pays what and when. {PRODUCT.name} gives
+      you one tidy place to plan it together.
     </p>
     <ul class="features" role="list">
       {
@@ -65,26 +65,27 @@ const updatesLink = `mailto:${EMAIL.hello}?subject=${encodeURIComponent(`${PRODU
 
   <section class="container section" aria-labelledby="not">
     <div class="note">
-      <h2 id="not">A record, not a doctor</h2>
+      <h2 id="not">A planner, not financial advice</h2>
       <p>
-        {PRODUCT.name} is a personal record-keeping tool. It does not diagnose, treat or give medical
-        advice, and it is not a replacement for your GP or IBD team. Please speak to a healthcare
-        professional about your symptoms or treatment.
+        {PRODUCT.name} is a planning and record-keeping tool. It does not give financial, tax,
+        legal or investment advice, and it does not recommend any product. It is not connected to
+        your bank and cannot move your money. Check the numbers against your own bank before you
+        rely on them.
       </p>
-      <p>If you feel very unwell, contact NHS 111, or call 999 in an emergency.</p>
     </div>
   </section>
 
   <section class="container section" aria-labelledby="updates">
-    <h2 id="updates">Hear when it launches</h2>
+    <h2 id="updates">Beta</h2>
     <p class="muted measure">
-      {PRODUCT.name} is in development. If you'd like a single email when it's available, write to
-      us at <a href={updatesLink}>{EMAIL.hello}</a> and we'll let you know.
+      {PRODUCT.name} is in an invite-only beta. To ask about joining, write to us at
+      <a href={updatesLink}>{EMAIL.hello}</a>.
     </p>
     <ul class="links" role="list">
       <li><a class="arrow-link" href={productPath('support')}>Support</a></li>
       <li><a class="arrow-link" href={productPath('privacy')}>Privacy</a></li>
       <li><a class="arrow-link" href={productPath('terms')}>Terms of use</a></li>
+      <li><a class="arrow-link" href={productPath('delete-account')}>Delete your account</a></li>
     </ul>
   </section>
 </Base>

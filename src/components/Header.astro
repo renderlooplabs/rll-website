@@ -14,7 +14,7 @@ const inProduct = current.startsWith(productPath());
     <nav aria-label="Main">
       <ul>
         {
-          PRODUCT.enabled && (
+          PRODUCT.listed && (
             <li>
               <a href={productPath()} aria-current={inProduct ? 'true' : undefined}>
                 {PRODUCT.name}

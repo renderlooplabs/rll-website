@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href="/privacy/">Privacy</a></li>
         {
-          PRODUCT.enabled && (
+          PRODUCT.listed && (
             <>
               <li><a href={productPath('support')}>{PRODUCT.name} support</a></li>
               <li><a href={productPath('privacy')}>{PRODUCT.name} privacy</a></li>

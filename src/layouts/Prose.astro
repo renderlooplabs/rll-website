@@ -11,10 +11,12 @@ interface Props {
   /** Browser and Open Graph title, if different from the heading. */
   metaTitle?: string;
   draft?: boolean;
+  /** Ask search engines to ignore the page, for pages the company site does not link to yet. */
+  noindex?: boolean;
   updated?: Date;
 }
 
-const { title, description, section, metaTitle = title, draft = false, updated } = Astro.props;
+const { title, description, section, metaTitle = title, draft = false, noindex = false, updated } = Astro.props;
 
 const updatedLabel = updated?.toLocaleDateString('en-GB', {
   day: 'numeric',
@@ -24,7 +26,7 @@ const updatedLabel = updated?.toLocaleDateString('en-GB', {
 });
 ---
 
-<Base title={metaTitle} description={description} noindex={draft}>
+<Base title={metaTitle} description={description} noindex={draft || noindex}>
   <article class="container section">
     <p class="eyebrow"><a href={section.href}>{section.label}</a></p>
     <h1>{title}</h1>

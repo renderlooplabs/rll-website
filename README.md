@@ -4,7 +4,7 @@ The website for Render Loop Labs Ltd. A small static site built with [Astro](htt
 
 - No cookies, analytics, trackers or third-party requests. Fonts are self-hosted.
 - No forms. Contact is by `mailto:` links only.
-- Pages: `/`, `/privacy/` (the company privacy notice) and a custom 404. The app pages (`/digest/`, `/digest/support/`, `/digest/privacy/` and `/digest/terms/`) are built only when the app's feature flag is on (see below).
+- Pages: `/`, `/privacy/` (the company privacy notice) and a custom 404. The app pages (`/couples-money-planner/`, and its support, privacy, terms and delete-account pages) are built when the app's feature flag is on and linked from the company site only when it is listed (see below).
 
 ## Local development
 
@@ -69,11 +69,15 @@ export const PRODUCT = {
 
 When `enabled` is `false`:
 
-- `/digest/` and its support, privacy and terms pages are **not built at all**, so they can't be found by URL.
+- `/couples-money-planner/` and its support, privacy, terms and delete-account pages are **not built at all**, so they can't be found by URL.
 - The header nav link, the "What we're building" section on the home page, the footer's app support and privacy links (the company Privacy link stays), the sitemap entries and the links on the 404 page are all removed.
 - `npm run check` fails if any app page is built anyway.
 
 To preview the app pages locally, set it to `true` and run `npm run dev`. Set it back to `false` before pushing, unless you want them live. When the app is ready to launch, set it to `true` and push.
+
+`PRODUCT.listed` is a second switch. While it is `false` the app's pages are built and work at their web addresses (the app and the app stores link to them), but the header, footer, home page, 404 page and sitemap do not mention them, and search engines are asked to ignore them. Set `listed` to `true` when the app is announced.
+
+The privacy, terms and delete-account addresses are entered in App Store Connect and Google Play, so never change `slug` after that.
 
 ## Changing the app name
 
@@ -81,8 +85,8 @@ The app's working title is set in one place, `src/config/site.ts`:
 
 ```ts
 export const PRODUCT = {
-  name: 'DIGEST',   // shown everywhere: pages, titles, nav, Markdown
-  slug: 'digest',   // the URL: /digest/, /digest/support/ ...
+  name: 'Pot',                       // shown everywhere: pages, titles, nav, Markdown
+  slug: 'couples-money-planner',     // the URL: /couples-money-planner/, /couples-money-planner/support/ ...
   ...
 };
 ```
@@ -96,7 +100,7 @@ In Markdown files, write `{{APP_NAME}}` rather than the name itself. Available t
 
 The company privacy notice is `src/content/pages/privacy.md`, published at `/privacy/` and linked from every footer. It covers the website and emails sent to us; each app has its own notice. Update its `updated` date whenever you change it.
 
-The app's support, privacy and terms pages are Markdown files in `src/content/product/`. Frontmatter fields:
+The app's support, privacy, terms and delete-account pages are Markdown files in `src/content/product/`. Frontmatter fields:
 
 | Field         | Meaning                                                                                                  |
 | ------------- | -------------------------------------------------------------------------------------------------------- |

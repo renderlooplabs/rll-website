@@ -4,13 +4,13 @@ import { PRODUCT, SITE, productPath } from '../config/site';
 
 // Lists every public page. Draft pages are left out until they are final.
 export const GET: APIRoute = async () => {
-  const docs = PRODUCT.enabled
+  const docs = PRODUCT.listed
     ? await getCollection('product', (doc) => !doc.data.draft)
     : [];
   const paths = [
     '/',
     '/privacy/',
-    ...(PRODUCT.enabled ? [productPath()] : []),
+    ...(PRODUCT.listed ? [productPath()] : []),
     ...docs.map((doc) => productPath(doc.id)),
   ];
 

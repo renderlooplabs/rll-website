@@ -48,7 +48,7 @@ const required = [
   'brand/rll-horizontal-colour.svg',
   'brand/rll-horizontal-colour-dark.svg',
 ];
-const productPages = ['', 'support/', 'privacy/', 'terms/'].map(
+const productPages = ['', 'support/', 'privacy/', 'terms/', 'delete-account/'].map(
   (page) => `${slug}/${page}index.html`,
 );
 

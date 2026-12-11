@@ -11,7 +11,7 @@ import { PRODUCT, productPath } from '../config/site';
     <ul class="links" role="list">
       <li><a class="arrow-link" href="/">Home</a></li>
       {
-        PRODUCT.enabled && (
+        PRODUCT.listed && (
           <>
             <li><a class="arrow-link" href={productPath()}>{PRODUCT.name}</a></li>
             <li><a class="arrow-link" href={productPath('support')}>Support</a></li>
