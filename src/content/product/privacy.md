@@ -58,7 +58,7 @@ Everyone in your household sees the same plan, the same household member list an
 
 - Your account, household and plan are kept while your account is open.
 - When you delete your account, your sign-in details and agreement records are deleted straight away. If you were the only person in the household, the household and its plan are deleted too. If someone else is still in the household, the plan stays with them, and your name is replaced by a note that someone left.
-- Invitations to join a household expire after 90 days, or sooner if the person who sent one cancels it. When one expires, the invited email address is deleted.
+- Invitations to join a household expire 90 days after they are sent (or last re-sent), or sooner if the person who sent one cancels it. An expired invitation can no longer be accepted, and the invited email address is deleted soon after.
 - Our supplier keeps short-lived database backups. Deleted information can remain in those backups until they are overwritten, which happens on a rolling basis within a few weeks. We do not use backups to bring deleted accounts back.
 - Emails you send us are kept only as long as we need to answer them and keep sensible business records.
 
